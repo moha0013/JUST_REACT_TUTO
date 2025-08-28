@@ -20,7 +20,6 @@ const  App = () => {
     const updatedSeats = (updateValue) => {
         if (program === "UG") {
             setUgSeats(updateValue);
-
         }
         else {
             setPgSeats(updateValue);
