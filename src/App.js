@@ -7,9 +7,16 @@ import EnrolList from "./EnroList.js";
 const  App = () => {
 
     const [program, setProgram] = useState("UG");
-    const handleChange = (evt) => { setProgram(evt.target.value);
-        setPgSeats(pgSeats);
-        setUgSeats(ugSeats);}
+    const handleChange = (event) => {
+        setProgram(event.target.value);
+        setIsUGChecked(!isUGChecked);
+        if (isRestoreSeats) {
+            event.target.value === "UG"
+                ? setPgSeats(pgSeats + 1)
+                : setUgSeats(ugSeats + 1);
+            setIsRestoreChecked(false);
+        }
+    };
 
     const [ugSeats, setUgSeats] = useState(60);
     const [pgSeats, setPgSeats] = useState(40);
@@ -40,7 +47,7 @@ const  App = () => {
         setAction("");
     }
     const [isUGChecked, setIsUGChecked] = useState(true);
-    const [isRestoreChecked, setIsRestoreChecked] = useState(false);
+    const [isRestoreSeats, setIsRestoreChecked] = useState(false);
     const setSelectedProgram = (program) => {
         program === "UG" ? setIsUGChecked(true) : setIsUGChecked(false);
         setProgram(program);
